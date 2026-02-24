@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman Pembuka & Payment</title>
+
+<!-- PRELOAD -->
+<link rel="preload" href="https://c.termai.cc/v122/iJdxmD.mp4" as="video" type="video/mp4">
+<link rel="preload" href="audio1.mp3" as="audio" type="audio/mp3">
+<link rel="preload" href="https://c.termai.cc/v191/aQp.mp4" as="video" type="video/mp4">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#1e1e2f,#2b0033);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.container{
+  padding:20px;
+  position:relative;
+  z-index:2;
+}
+
+.video-box{
+  width:95%;
+  max-width:700px;
+  margin:30px auto;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(168,85,247,0.9);
+  position:relative;
+}
+
+video{
+  width:100%;
+  display:block;
+}
+
+button{
+  margin-top:20px;
+  padding:14px 35px;
+  border:none;
+  border-radius:15px;
+  background:#a855f7;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#9333ea;
+}
+
+.hidden{
+  display:none;
+}
+
+.qris-img{
+  width:280px;
+  margin-top:30px;
+  border-radius:15px;
+  box-shadow:0 0 25px #22c55e;
+}
+
+.logo-circle{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  overflow:hidden;
+  margin:0 auto 20px auto;
+  border:3px solid #a855f7;
+}
+
+.logo-circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.payment-desc{
+  margin-top:20px;
+  background:rgba(255,255,255,0.05);
+  padding:15px;
+  border-radius:15px;
+  font-size:16px;
+  line-height:1.5;
+  text-align:left;
+  max-width:450px;
+  margin-left:auto;
+  margin-right:auto;
+  box-shadow:0 0 20px rgba(168,85,247,0.6);
+}
+
+.payment-desc ol li {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.5s ease;
+  margin-bottom: 10px;
+}
+
+.payment-desc ol li.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#animeBg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+  opacity:0.35;
+  display:none;
+}
+
+.contact-me h3{
+  text-shadow: 0 0 10px #a855f7;
+}
+
+.contact-me img{
+  transition: transform 0.3s ease;
+}
+
+.contact-me img:hover{
+  transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HALAMAN PERTAMA ===== -->
+<div class="container" id="page1">
+  <div class="logo-circle">
+    <img src="https://files.catbox.moe/bgrysv.jpg" alt="Logo Deva">
+  </div>
+
+  <div class="video-box">
+    <video id="video1" autoplay muted loop playsinline preload="metadata">
+      <source src="https://c.termai.cc/v122/iJdxmD.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="payment-desc">
+    <h3>Sebelum Pembayaran</h3>
+    <p>Selamat datang di halaman pembayaran! Sila pastikan semua maklumat pesanan anda adalah tepat sebelum meneruskan. Kami menyediakan kaedah pembayaran yang cepat, selamat, dan dipercayai agar transaksi anda berjalan lancar tanpa risau.</p>
+    
+    <h3>Tentang Saya</h3>
+    <p>Hai, saya <strong>Deva Manggala</strong>, pengasas kedai ini. Saya sentiasa berkomitmen untuk memberikan produk dan perkhidmatan terbaik untuk setiap pelanggan. Kepuasan anda adalah keutamaan saya.</p>
+    
+    <h3>Keselamatan Kedai</h3>
+    <p>Keselamatan transaksi adalah sangat penting bagi kami. Semua data pembayaran anda dilindungi dengan sistem penyulitan terkini. Kami memastikan maklumat peribadi anda selamat dan tidak disalahgunakan, supaya anda boleh berbelanja dengan yakin dan selesa.</p>
+    
+    <h3>Amanah Terhadap Pelanggan</h3>
+    <p>Saya berpegang teguh pada prinsip amanah. Setiap pesanan pelanggan akan ditangani dengan penuh tanggungjawab, tepat waktu, dan sesuai dengan apa yang telah dijanjikan. Kepuasan dan kepercayaan pelanggan adalah prioritas utama saya.</p>
+  </div>
+
+  <button id="btnLanjut">Lanjutkan ke Halaman Kedua</button>
+</div>
+
+<!-- ===== HALAMAN KEDUA ===== -->
+<div class="container hidden" id="page2">
+  <div class="video-box" style="max-width:450px; margin:20px auto;">
+    <video id="video2" muted autoplay loop playsinline preload="auto">
+      <source src="https://files.clonix.cam/videos/88916758c186.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="payment-desc">
+    <h3>Cara Payment:</h3>
+    <ol>
+      <li>Pilih metode pembayaran QRIS.</li>
+      <li>Buka aplikasi pembayaran seperti Gopay, OVO, Dana, atau LinkAja.</li>
+      <li>Scan kode QR yang tersedia di halaman berikutnya.</li>
+      <li>Masukkan nominal sesuai yang tertera.</li>
+      <li>Konfirmasi pembayaran dan simpan bukti pembayaran.</li>
+      <li>Kembali ke halaman ini untuk memastikan status pembayaran.</li>
+      <li>Jika sudah melakukan Payment, kirim screenshot ke admin sebagai bukti.</li>
+    </ol>
+  </div>
+
+  <button onclick="goPage3()">Payment</button>
+</div>
+
+<!-- ===== HALAMAN KETIGA ===== -->
+<div class="container hidden" id="page3">
+  <h2>Scan QRIS Untuk Pembayaran</h2>
+  <img src="https://files.catbox.moe/mi8fr6.jpg" class="qris-img" id="qrisImg">
+
+  <!-- Tombol Download QRIS -->
+  <div style="margin-top:20px;">
+    <a href="https://files.catbox.moe/mi8fr6.jpg" download="QRIS_Deva.png">
+      <button style="background:#22c55e;">Download QRIS</button>
+    </a>
+  </div>
+
+  <!-- CONTACT ME -->
+  <div class="contact-me">
+    <h3>Contact Me</h3>
+    <div style="display:flex;justify-content:center;gap:30px;margin-top:15px;">
+      <!-- Telegram -->
+      <a href="https://t.me/CreateLoliPopModule" target="_blank">
+        <img src="https://files.catbox.moe/a3c4qq.png" alt="Telegram" style="width:70px;height:70px;cursor:pointer;border-radius:15px;box-shadow:0 0 20px #0088cc;">
+      </a>
+      <!-- WhatsApp -->
+      <a href="https://wa.me/6287881538701" target="_blank">
+        <img src="https://files.catbox.moe/9ccbri.png" alt="WhatsApp" style="width:70px;height:70px;cursor:pointer;border-radius:15px;box-shadow:0 0 20px #25d366;">
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO BACKGROUND PAGE 3 -->
+<video id="animeBg" muted autoplay loop playsinline>
+  <source src="https://c.termai.cc/v191/aQp.mp4" type="video/mp4">
+</video>
+
+<!-- AUDIO -->
+<audio id="music1" loop preload="auto">
+  <source src="audio.mp3" type="audio/mp3">
+</audio>
+
+<audio id="music2" loop preload="auto">
+  <source src="audio1.mp3" type="audio/mp4">
+</audio>
+
+<script>
+const v1 = document.getElementById("video1");
+const v2 = document.getElementById("video2");
+const music1 = document.getElementById("music1");
+const music2 = document.getElementById("music2");
+const animeBg = document.getElementById("animeBg");
+const btnLanjut = document.getElementById("btnLanjut");
+
+// Main autoplay video1 dan musik page1
+window.addEventListener("load", () => {
+  v1.play().catch(()=>{});
+  music1.volume = 1.0;
+  music1.play().catch(()=>{});
+});
+
+// LOOP MUSIC
+music1.addEventListener("ended", ()=> music1.play());
+music2.addEventListener("ended", ()=> music2.play());
+
+// Fungsi animasi list payment
+function animatePaymentDesc(){
+  const items = document.querySelectorAll("#page2 .payment-desc ol li");
+  items.forEach((li, index) => {
+    setTimeout(() => {
+      li.classList.add("show");
+    }, index * 500);
+  });
+}
+
+// Pindah ke page2
+btnLanjut.addEventListener("click", () => {
+  v1.pause();
+  v1.currentTime = 0;
+  music1.pause();
+
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+
+  v2.play().catch(()=>{});
+  music2.volume = 1.0;
+  music2.play().catch(()=>{});
+
+  animatePaymentDesc();
+});
+
+// Pindah ke page3
+function goPage3(){
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page3").classList.remove("hidden");
+
+  animeBg.style.display = "block";
+  animeBg.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>
